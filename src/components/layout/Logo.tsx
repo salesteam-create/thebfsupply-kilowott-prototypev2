@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { cn } from '@/lib/cn'
+import { asset } from '@/lib/asset'
 
 interface LogoProps {
   tone: 'light' | 'dark'
@@ -11,7 +12,7 @@ interface LogoProps {
 export const Logo = ({ tone, className, onClick }: LogoProps) => (
   <Link to="/" aria-label="Blackforest Supply, home" className={cn('inline-flex shrink-0', className)} onClick={onClick}>
     <img
-      src={tone === 'dark' ? '/brand/logo-horizontal-white.png' : '/brand/logo-horizontal-ink.png'}
+      src={asset(tone === 'dark' ? 'brand/logo-horizontal-white.png' : 'brand/logo-horizontal-ink.png')}
       alt=""
       width={900}
       height={125}

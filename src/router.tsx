@@ -88,4 +88,7 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-])
+], {
+  // Deploy subpath on GitHub Pages; '/' locally
+  basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/',
+})
