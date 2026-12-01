@@ -4,6 +4,8 @@ Frontend prototype for the Blackforest Supply website redesign: a lead-generatio
 
 Status: Phase 2 (homepage) ready for review. Inner pages are working placeholders until Phase 4.
 
+Live preview: https://salesteam-create.github.io/thebfsupply-kilowott-prototypev2/ (deployed by `.github/workflows/deploy-pages.yml` on every push to the working branch)
+
 ## Run it
 
 ```bash
