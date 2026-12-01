@@ -28,7 +28,7 @@ export const QuoteProgress = ({ step }: { step: number }) => {
               <span
                 className={cn(
                   'flex items-center gap-1.5 text-xs font-semibold tracking-wide',
-                  current ? 'text-ink' : done ? 'text-brass-700' : 'text-steel/70',
+                  current ? 'text-ink' : done ? 'text-brass-700' : 'text-steel',
                 )}
               >
                 {done ? (

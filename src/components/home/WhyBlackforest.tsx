@@ -26,7 +26,7 @@ export const WhyBlackforest = () => {
 
         <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden">
+            <div className="relative aspect-[16/10] overflow-hidden lg:aspect-[4/5]">
               <ResponsiveImg
                 image={{
                   base: '/images/seam-wall-dark',

@@ -27,7 +27,7 @@ const sheetName = (pathname: string) =>
 
 const FooterLinks = ({ title, links }: { title: string; links: { label: string; to: string }[] }) => (
   <div>
-    <h2 className="eyebrow text-paper/50">{title}</h2>
+    <h2 className="eyebrow text-paper/60">{title}</h2>
     <ul className="mt-5 space-y-1">
       {links.map((l) => (
         <li key={l.to}>
@@ -113,16 +113,16 @@ export const Footer = () => {
             { k: 'Copyright', v: `© ${year} ${site.name}` },
           ].map((cell) => (
             <div key={cell.k} className="-mt-px -ml-px border-t border-l border-paper/15 p-4">
-              <p className="eyebrow text-[0.625rem] text-paper/45">{cell.k}</p>
+              <p className="eyebrow text-[0.625rem] text-paper/60">{cell.k}</p>
               <p className="mt-1.5 text-paper/85">{cell.v}</p>
               {cell.q && <TbcTag q={cell.q} tone="dark" label="TBC" className="mt-2" />}
             </div>
           ))}
         </div>
 
-        <div className="mt-6 flex flex-col justify-between gap-3 text-xs text-paper/45 sm:flex-row">
+        <div className="mt-6 flex flex-col justify-between gap-3 text-xs text-paper/60 sm:flex-row">
           <p>Manufacturer names are trademarks of their respective owners.</p>
-          <Link to="/privacy" className="hover:text-paper">
+          <Link to="/privacy" className="inline-flex min-h-11 items-center hover:text-paper">
             Privacy policy
           </Link>
         </div>

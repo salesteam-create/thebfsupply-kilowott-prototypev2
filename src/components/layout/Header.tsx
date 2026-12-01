@@ -109,7 +109,7 @@ export const Header = () => {
         <div className="container-site flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
           <Logo tone={dark ? 'dark' : 'light'} />
 
-          <nav aria-label="Main" className="hidden lg:block">
+          <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-0.5">
               {primaryNav.map((item) =>
                 item.mega ? (
@@ -124,7 +124,7 @@ export const Header = () => {
                       onClick={() => (openMenu === item.mega ? setOpenMenu(null) : openWithTracking(item.mega!))}
                       onKeyDown={onTriggerKeyDown(item.mega)}
                       className={cn(
-                        'flex h-10 items-center gap-1 px-3 text-[0.9375rem] font-medium transition-colors',
+                        'flex h-10 items-center gap-1 px-3 text-[0.9375rem] font-medium whitespace-nowrap transition-colors',
                         dark ? 'hover:text-brass' : 'hover:text-brass-700',
                         (openMenu === item.mega || pathname.startsWith(item.to)) && (dark ? 'text-brass' : 'text-brass-700'),
                       )}
@@ -143,7 +143,7 @@ export const Header = () => {
                       onClick={() => track('nav_click', { nav_location: 'header', nav_label: item.label })}
                       className={({ isActive }) =>
                         cn(
-                          'flex h-10 items-center px-3 text-[0.9375rem] font-medium transition-colors',
+                          'flex h-10 items-center px-3 text-[0.9375rem] font-medium whitespace-nowrap transition-colors',
                           dark ? 'hover:text-brass' : 'hover:text-brass-700',
                           isActive && (dark ? 'text-brass' : 'text-brass-700'),
                         )
@@ -162,7 +162,7 @@ export const Header = () => {
               href={site.contact.phoneHref}
               onClick={() => track('phone_click', { link_location: 'header' })}
               className={cn(
-                'hidden items-center gap-2 text-sm font-medium xl:flex',
+                'hidden min-h-11 items-center gap-2 text-sm font-medium 2xl:flex',
                 dark ? 'text-paper/80 hover:text-paper' : 'text-steel hover:text-ink',
               )}
             >
@@ -183,7 +183,7 @@ export const Header = () => {
               aria-label="Open menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              className="-mr-2 flex size-11 items-center justify-center lg:hidden"
+              className="-mr-2 flex size-11 items-center justify-center xl:hidden"
             >
               <Menu aria-hidden className="size-6" strokeWidth={1.75} />
             </button>

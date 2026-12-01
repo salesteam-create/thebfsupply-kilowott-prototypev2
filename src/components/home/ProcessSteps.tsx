@@ -14,43 +14,50 @@ export const ProcessSteps = () => {
     <section aria-labelledby="process-title" className="bg-paper py-24 lg:py-36">
       <div className="container-site">
         <SectionHeading
+          layout="stacked"
           id="process-title"
           index="A5"
           eyebrow="Project support"
           title="From drawings to delivery."
           intro="Procurement support built around how commercial jobs are bid and built."
-          aside={<TbcTag q="Q13" label="Services TBC" className="self-start" />}
+          aside={<TbcTag q="Q13" label="Services TBC" className="self-start sm:self-end" />}
         />
 
-        <ol className="relative mt-16 grid gap-10 md:grid-cols-2 lg:mt-24 lg:grid-cols-4 lg:gap-8">
-          {/* Connecting rule (desktop) */}
-          <motion.span
-            aria-hidden
-            className="absolute top-[1.0625rem] right-0 left-0 hidden h-px origin-left bg-ink/20 lg:block"
-            initial={{ scaleX: reduce ? 1 : 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 1.2, ease: EASE_OUT }}
-          />
+        <ol className="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-24 lg:grid-cols-4">
           {processSteps.map((s, i) => (
             <motion.li
               key={s.title}
-              className="relative"
+              className="relative pt-8"
               initial={{ opacity: 0, y: reduce ? 0 : 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: EASE_OUT }}
+              transition={{ duration: 0.7, delay: i * 0.12, ease: EASE_OUT }}
             >
-              <span className="relative z-10 inline-flex size-[2.125rem] items-center justify-center border border-ink bg-paper font-display text-sm font-bold tabular">
-                {i + 1}
+              {/* Rule draws in left to right, step by step */}
+              <motion.span
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-px origin-left bg-ink"
+                initial={{ scaleX: reduce ? 1 : 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.9, delay: 0.1 + i * 0.15, ease: EASE_OUT }}
+              />
+              <span
+                aria-hidden
+                className="block font-display text-[4.5rem] leading-[0.85] font-extrabold tracking-[-0.04em] text-brass-700 tabular lg:text-[5.5rem]"
+              >
+                {String(i + 1).padStart(2, '0')}
               </span>
-              <h3 className="mt-6 text-h3 font-bold">{s.title}</h3>
+              <h3 className="mt-8 text-h3 font-bold">
+                <span className="sr-only">Step {i + 1}: </span>
+                {s.title}
+              </h3>
               <p className="mt-3 max-w-[32ch] text-steel">{s.body}</p>
             </motion.li>
           ))}
         </ol>
 
-        <div className="mt-16 flex flex-col items-start gap-4 border-t border-ink/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-20 flex flex-col items-start gap-4 border-t border-ink/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-xl font-semibold">Ready for step one?</p>
           <Button arrow onClick={() => quote({ location: 'process_section' })}>
             Send your drawings

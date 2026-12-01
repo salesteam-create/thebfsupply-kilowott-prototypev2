@@ -44,7 +44,7 @@ export const FieldShell = ({ id, label, required, hint, error, children, classNa
 )
 
 const controlBase =
-  'w-full rounded-[2px] border bg-white px-3.5 text-[1rem] text-ink placeholder:text-steel/70 transition-[border-color,box-shadow] duration-150 focus:outline-none focus-visible:outline-none focus:border-ink focus:shadow-[0_0_0_3px_rgb(184_149_90/0.35)]'
+  'w-full rounded-[2px] border bg-white px-3.5 text-[1rem] text-ink placeholder:text-steel transition-[border-color,box-shadow] duration-150 focus:outline-none focus-visible:outline-none focus:border-ink focus:shadow-[0_0_0_3px_rgb(184_149_90/0.35)]'
 
 const stateClass = (error?: string) => (error ? 'border-error' : 'border-ink/20 hover:border-ink/40')
 

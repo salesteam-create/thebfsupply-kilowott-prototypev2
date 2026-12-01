@@ -47,7 +47,7 @@ export const StickyQuoteBar = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: reduce ? 0 : '100%', opacity: reduce ? 0 : 1 }}
           transition={{ duration: 0.35, ease: EASE_OUT }}
-          className="on-dark fixed inset-x-0 bottom-0 z-40 border-t border-paper/10 bg-ink/95 pb-[env(safe-area-inset-bottom)] text-paper backdrop-blur-md lg:hidden"
+          className="on-dark fixed inset-x-0 bottom-0 z-40 border-t border-paper/10 bg-ink/95 pb-[env(safe-area-inset-bottom)] text-paper backdrop-blur-md xl:hidden"
         >
           <div className="container-site flex items-center justify-between gap-4 py-3">
             <p className="text-sm leading-tight text-paper/80">

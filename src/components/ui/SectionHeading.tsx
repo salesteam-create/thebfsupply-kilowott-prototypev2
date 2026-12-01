@@ -13,31 +13,87 @@ interface Props {
   className?: string
   /** Extra element on the right (e.g. a link) */
   aside?: ReactNode
+  /**
+   * split: title left, intro right (default)
+   * stacked: large title across the width, intro beneath
+   * column: everything in one narrow column, for use beside other content
+   */
+  layout?: 'split' | 'stacked' | 'column'
 }
 
 /**
  * Section header in the drawing-set style: a sheet index and label on a hairline
- * rule, then a large title.
+ * rule, then the title. The layout varies by section so the page rhythm does not
+ * repeat.
  */
-export const SectionHeading = ({ index, eyebrow, title, intro, tone = 'light', id, className, aside }: Props) => {
+export const SectionHeading = ({
+  index,
+  eyebrow,
+  title,
+  intro,
+  tone = 'light',
+  id,
+  className,
+  aside,
+  layout = 'split',
+}: Props) => {
   const dark = tone === 'dark'
+  const label = (
+    <div
+      className={cn(
+        'flex items-center gap-4 border-t pt-4',
+        layout !== 'column' && 'lg:col-span-12',
+        dark ? 'border-paper/15 text-brass' : 'border-ink/15 text-brass-700',
+      )}
+    >
+      {index && <span className="eyebrow tabular">{index}</span>}
+      <span className={cn('eyebrow', dark ? 'text-paper/70' : 'text-steel')}>{eyebrow}</span>
+    </div>
+  )
+  const introEl = intro && (
+    <p className={cn('text-lead max-w-[46ch]', dark ? 'text-paper/75' : 'text-steel')}>{intro}</p>
+  )
+  const titleColour = dark ? 'text-paper' : 'text-ink'
+
+  if (layout === 'column') {
+    return (
+      <Reveal as="header" className={cn('flex flex-col gap-8', className)}>
+        {label}
+        <h2 id={id} className={cn('text-h2', titleColour)}>
+          {title}
+        </h2>
+        {introEl}
+        {aside}
+      </Reveal>
+    )
+  }
+
+  if (layout === 'stacked') {
+    return (
+      <Reveal as="header" className={cn('grid gap-8 lg:grid-cols-12 lg:gap-x-12', className)}>
+        {label}
+        <h2 id={id} className={cn('text-h1 lg:col-span-10', titleColour)}>
+          {title}
+        </h2>
+        {(intro || aside) && (
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:col-span-12">
+            {introEl}
+            {aside}
+          </div>
+        )}
+      </Reveal>
+    )
+  }
+
   return (
     <Reveal as="header" className={cn('grid gap-8 lg:grid-cols-12 lg:gap-12', className)}>
-      <div
-        className={cn(
-          'flex items-center gap-4 border-t pt-4 lg:col-span-12',
-          dark ? 'border-paper/15 text-brass' : 'border-ink/15 text-brass-700',
-        )}
-      >
-        {index && <span className="eyebrow tabular">{index}</span>}
-        <span className={cn('eyebrow', dark ? 'text-paper/70' : 'text-steel')}>{eyebrow}</span>
-      </div>
-      <h2 id={id} className={cn('text-h2 lg:col-span-7', dark ? 'text-paper' : 'text-ink')}>
+      {label}
+      <h2 id={id} className={cn('text-h2 lg:col-span-7', titleColour)}>
         {title}
       </h2>
       {(intro || aside) && (
         <div className="flex flex-col justify-end gap-6 lg:col-span-5">
-          {intro && <p className={cn('text-lead max-w-[46ch]', dark ? 'text-paper/75' : 'text-steel')}>{intro}</p>}
+          {introEl}
           {aside}
         </div>
       )}

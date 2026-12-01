@@ -48,7 +48,7 @@ export const QuoteSection = ({
         </h2>
         <p className="mt-6 max-w-[40ch] text-lead text-paper/75">{intro}</p>
 
-        <h3 className="eyebrow mt-12 text-paper/50">What happens next</h3>
+        <h3 className="eyebrow mt-12 text-paper/60">What happens next</h3>
         <ol className="mt-5 space-y-4">
           {nextSteps.map((s) => (
             <li key={s.text} className="flex items-start gap-4">

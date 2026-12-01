@@ -115,7 +115,7 @@ export const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(({ menu, id, o
                       <span className="font-display text-xl font-bold tracking-tight group-hover:text-brass">
                         {m.name}
                       </span>
-                      <ArrowUpRight aria-hidden className="mt-1 size-4 shrink-0 text-paper/40 group-hover:text-brass" />
+                      <ArrowUpRight aria-hidden className="mt-1 size-4 shrink-0 text-paper/60 group-hover:text-brass" />
                     </Link>
                     {m.tbc && <TbcTag q={m.tbc} tone="dark" label="Name TBC" className="mt-2 self-start" />}
                     <p className="mt-3 text-sm leading-snug text-paper/60">{m.knownFor}</p>

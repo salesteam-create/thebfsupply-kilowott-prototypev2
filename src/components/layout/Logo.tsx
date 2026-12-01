@@ -10,7 +10,7 @@ interface LogoProps {
 
 /** Existing Blackforest wordmark. `tone` is the surface colour: dark surface uses the white logo. */
 export const Logo = ({ tone, className, onClick }: LogoProps) => (
-  <Link to="/" aria-label="Blackforest Supply, home" className={cn('inline-flex shrink-0', className)} onClick={onClick}>
+  <Link to="/" aria-label="Blackforest Supply, home" className={cn('inline-flex min-h-11 shrink-0 items-center', className)} onClick={onClick}>
     <img
       src={asset(tone === 'dark' ? 'brand/logo-horizontal-white.png' : 'brand/logo-horizontal-ink.png')}
       alt=""

@@ -25,8 +25,8 @@ export const Hero = () => {
       {/* Image */}
       <motion.div
         className="absolute inset-0 -z-20"
-        initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.08, clipPath: 'inset(12% 0 0 0)' }}
-        animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, clipPath: 'inset(0% 0 0 0)' }}
+        initial={reduce ? false : { scale: 1.08, clipPath: 'inset(12% 0 0 0)' }}
+        animate={reduce ? undefined : { scale: 1, clipPath: 'inset(0% 0 0 0)' }}
         transition={{ duration: 1.4, ease: EASE_OUT }}
       >
         <ResponsiveImg
@@ -119,7 +119,7 @@ export const Hero = () => {
             </div>
 
             <nav aria-label="Jump to a product category" className="mt-8">
-              <p className="eyebrow text-paper/50">I need</p>
+              <p className="eyebrow text-paper/60">I need</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {categories.map((c) => (
                   <li key={c.slug}>
@@ -144,8 +144,8 @@ export const Hero = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.05 }}
         >
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10">
-            <p className="eyebrow shrink-0 text-paper/50">Systems from</p>
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:gap-10">
+            <p className="eyebrow shrink-0 text-paper/60">Systems from</p>
             <ul className="flex flex-wrap items-center gap-x-8 gap-y-3">
               {manufacturers.map((m) => (
                 <li key={m.slug} className="flex items-center gap-2">
@@ -161,7 +161,7 @@ export const Hero = () => {
                 </li>
               ))}
             </ul>
-            <TbcTag q="Q8" tone="dark" label="Relationships TBC" className="lg:ml-auto" />
+            <TbcTag q="Q8" tone="dark" label="Relationships TBC" className="self-start xl:ml-auto xl:self-auto" />
           </div>
         </motion.div>
       </div>

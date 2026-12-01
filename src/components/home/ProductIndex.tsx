@@ -56,7 +56,7 @@ export const ProductIndex = () => {
                     <span
                       className={cn(
                         'eyebrow tabular pt-2 transition-colors',
-                        active === i ? 'text-brass-700' : 'text-steel/70',
+                        active === i ? 'text-brass-700' : 'text-steel',
                       )}
                     >
                       {c.sheet}

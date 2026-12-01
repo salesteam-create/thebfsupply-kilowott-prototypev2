@@ -24,7 +24,7 @@ const Crumbs = ({ trail }: { trail: { label: string; to?: string }[] }) => (
     <ol className="flex flex-wrap items-center gap-1.5 text-sm text-steel">
       {trail.map((c, i) => (
         <li key={c.label} className="flex items-center gap-1.5">
-          {i > 0 && <ChevronRight aria-hidden className="size-3.5 text-steel/60" />}
+          {i > 0 && <ChevronRight aria-hidden className="size-3.5 text-steel" />}
           {c.to ? (
             <Link to={c.to} className="hover:text-ink">
               {c.label}

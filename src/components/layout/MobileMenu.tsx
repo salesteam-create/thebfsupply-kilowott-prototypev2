@@ -76,7 +76,7 @@ export const MobileMenu = ({ onClose }: Props) => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: reduce ? 0 : -8, transition: { duration: 0.15 } }}
       transition={{ duration: 0.3, ease: EASE_OUT }}
-      className="on-dark seam-texture fixed inset-0 z-[60] flex flex-col bg-ink text-paper lg:hidden"
+      className="on-dark seam-texture fixed inset-0 z-[60] flex flex-col bg-ink text-paper xl:hidden"
     >
       <div className="container-site flex h-16 shrink-0 items-center justify-between">
         <Logo tone="dark" onClick={onClose} />

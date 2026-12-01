@@ -23,7 +23,7 @@ export const DistributorIntro = () => {
             <span className="tabular">A1</span>
             <span className="text-steel">How it works</span>
           </p>
-          <h2 id="intro-title" className="mt-8 font-display text-h1 font-bold">
+          <h2 id="intro-title" className="mt-8 font-display text-[clamp(2rem,1.35rem+2.5vw,3.5rem)] leading-[1.08] font-bold tracking-[-0.028em]">
             The manufacturers in your spec sell through distributors.{' '}
             <span className="text-brass-700">We’re the distributor that gets their systems to your job.</span>
           </h2>
@@ -54,7 +54,7 @@ export const DistributorIntro = () => {
                   className={step.highlight ? 'size-7 text-brass' : 'size-7 text-brass-700'}
                   strokeWidth={1.4}
                 />
-                <span className={step.highlight ? 'eyebrow tabular text-paper/40' : 'eyebrow tabular text-steel/60'}>
+                <span className={step.highlight ? 'eyebrow tabular text-paper/60' : 'eyebrow tabular text-steel'}>
                   0{i + 1}
                 </span>
               </div>
