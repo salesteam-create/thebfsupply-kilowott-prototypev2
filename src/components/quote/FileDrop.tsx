@@ -68,15 +68,15 @@ export const FileDrop = ({ files, onChange, category }: FileDropProps) => {
         onDrop={onDrop}
         className={cn(
           'relative flex flex-col items-center justify-center gap-3 border border-dashed px-5 py-7 text-center transition-colors',
-          dragging ? 'border-brass bg-brass-200/30' : 'border-ink/25 bg-paper/50',
+          dragging ? 'border-signal bg-brass-200/30' : 'border-ink/25 bg-paper/50',
         )}
       >
-        <UploadCloud aria-hidden className="size-7 text-brass-700" strokeWidth={1.5} />
+        <UploadCloud aria-hidden className="size-7 text-signal-700" strokeWidth={1.5} />
         <p className="text-sm text-steel">
           <span className="hidden sm:inline">Drag files here, or </span>
           <label
             htmlFor={inputId}
-            className="cursor-pointer font-semibold text-ink underline decoration-brass underline-offset-4 hover:text-brass-700"
+            className="cursor-pointer font-semibold text-ink underline decoration-signal underline-offset-4 hover:text-signal-700"
           >
             choose files
           </label>
@@ -108,7 +108,7 @@ export const FileDrop = ({ files, onChange, category }: FileDropProps) => {
         <ul aria-label="Attached files" className="mt-3 divide-y divide-ink/10 border border-ink/10 bg-white">
           {files.map((file) => (
             <li key={`${file.name}-${file.size}`} className="flex items-center gap-3 px-3 py-2.5 text-sm">
-              <FileText aria-hidden className="size-4 shrink-0 text-brass-700" />
+              <FileText aria-hidden className="size-4 shrink-0 text-signal-700" />
               <span className="min-w-0 flex-1 truncate">{file.name}</span>
               <span className="tabular shrink-0 text-xs text-steel">{formatBytes(file.size)}</span>
               <button

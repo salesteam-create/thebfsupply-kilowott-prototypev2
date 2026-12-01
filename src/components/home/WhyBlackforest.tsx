@@ -1,6 +1,6 @@
 import { reasons } from '@/content/site'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { ResponsiveImg } from '@/components/ui/ResponsiveImg'
+import { ScrollRevealImage } from '@/components/ui/motion/ScrollRevealImage'
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal'
 import { TbcTag } from '@/components/ui/TbcTag'
 import { Button } from '@/components/ui/Button'
@@ -9,7 +9,7 @@ import { useQuoteCta } from '@/lib/useQuoteCta'
 export const WhyBlackforest = () => {
   const quote = useQuoteCta()
   return (
-    <section aria-labelledby="why-title" className="on-dark seam-texture relative bg-ink py-24 text-paper lg:py-36">
+    <section aria-labelledby="why-title" className="on-dark grid-lines-dark relative bg-ink py-24 text-paper lg:py-40">
       <div className="container-site">
         <SectionHeading
           id="why-title"
@@ -18,34 +18,41 @@ export const WhyBlackforest = () => {
           eyebrow="Why buy through us"
           title={
             <>
-              A specialist, <span className="text-brass">not a catalog.</span>
+              A specialist.
+              <br />
+              <span className="text-paper/45">Not a catalog.</span>
             </>
           }
           intro="Exterior systems are specified, not picked off a shelf. You need a supplier who reads the drawings."
         />
 
         <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <div className="relative aspect-[16/10] overflow-hidden lg:aspect-[4/5]">
-              <ResponsiveImg
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <ScrollRevealImage
                 image={{
                   base: '/images/seam-wall-dark',
                   alt: 'Dark standing seam metal cladding rising against a blue sky',
                   ratio: 1600 / 1067,
                 }}
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-[40%_50%]"
+                className="cut-corner aspect-[16/10] [--cut:2rem] lg:aspect-[4/5]"
+                imgClassName="object-[40%_50%] grayscale-[40%]"
               />
+              <p aria-hidden className="eyebrow mt-3 flex justify-between text-paper/60">
+                <span>Fig. 02 / Standing seam facade</span>
+                <span>+</span>
+              </p>
             </div>
-          </Reveal>
+          </div>
 
           <div className="lg:col-span-7 lg:pl-6">
             <RevealGroup as="ol" className="border-t border-paper/15">
               {reasons.map((r, i) => (
-                <RevealItem as="li" key={r.title} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-paper/15 py-8">
-                  <span className="eyebrow tabular pt-1.5 text-brass">0{i + 1}</span>
+                <RevealItem as="li" key={r.title} className="grid grid-cols-[4rem_1fr] gap-4 border-b border-paper/15 py-9 sm:grid-cols-[6rem_1fr]">
+                  <span className="display text-[2.75rem] leading-none text-signal sm:text-[3.5rem]">0{i + 1}</span>
                   <div>
-                    <h3 className="text-h3 font-semibold">{r.title}</h3>
+                    <h3 className="text-h3">{r.title}</h3>
                     <p className="mt-2 max-w-[52ch] text-paper/70">{r.body}</p>
                     {r.tbc && <TbcTag q={r.tbc} tone="dark" className="mt-3" />}
                   </div>

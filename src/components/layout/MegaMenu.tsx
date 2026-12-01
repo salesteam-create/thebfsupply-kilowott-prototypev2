@@ -54,9 +54,9 @@ export const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(({ menu, id, o
                   <Link
                     to={`/products/${c.slug}`}
                     onClick={() => go(c.name)}
-                    className="group flex gap-4 border-b border-paper/10 py-4 transition-colors hover:border-brass/60"
+                    className="group flex gap-4 border-b border-paper/10 py-4 transition-colors hover:border-signal/60"
                   >
-                    <span className="eyebrow tabular pt-1 text-steel-400 transition-colors group-hover:text-brass">
+                    <span className="eyebrow tabular pt-1 text-steel-400 transition-colors group-hover:text-signal">
                       {c.sheet}
                     </span>
                     <span className="flex-1">
@@ -76,7 +76,7 @@ export const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(({ menu, id, o
                 <Link
                   to="/products"
                   onClick={() => go('All products')}
-                  className="eyebrow inline-flex items-center gap-2 text-brass hover:underline underline-offset-4"
+                  className="eyebrow inline-flex items-center gap-2 text-signal hover:underline underline-offset-4"
                 >
                   All products <ArrowUpRight aria-hidden className="size-3.5" />
                 </Link>
@@ -84,7 +84,7 @@ export const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(({ menu, id, o
             </ul>
             <motion.div variants={itemMotion} className="lg:col-span-4">
               <div className="seam-texture flex h-full flex-col justify-between gap-8 border border-paper/10 bg-ink p-7">
-                <MessageSquareText aria-hidden className="size-6 text-brass" strokeWidth={1.5} />
+                <MessageSquareText aria-hidden className="size-6 text-signal" strokeWidth={1.5} />
                 <div>
                   <p className="font-display text-h3 text-paper">Not sure which system you need?</p>
                   <p className="mt-3 text-sm text-paper/65">
@@ -93,7 +93,7 @@ export const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(({ menu, id, o
                   <Link
                     to="/contact"
                     onClick={() => go('Not sure what you need')}
-                    className="mt-6 inline-flex items-center gap-2 font-semibold text-brass underline-offset-[6px] hover:underline"
+                    className="mt-6 inline-flex items-center gap-2 font-semibold text-signal underline-offset-[6px] hover:underline"
                   >
                     Ask our team <ArrowUpRight aria-hidden className="size-4" />
                   </Link>
@@ -112,10 +112,10 @@ export const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(({ menu, id, o
                       onClick={() => go(m.name)}
                       className="group flex items-start justify-between gap-2"
                     >
-                      <span className="font-display text-xl font-bold tracking-tight group-hover:text-brass">
+                      <span className="font-display text-xl font-bold tracking-tight group-hover:text-signal">
                         {m.name}
                       </span>
-                      <ArrowUpRight aria-hidden className="mt-1 size-4 shrink-0 text-paper/60 group-hover:text-brass" />
+                      <ArrowUpRight aria-hidden className="mt-1 size-4 shrink-0 text-paper/60 group-hover:text-signal" />
                     </Link>
                     {m.tbc && <TbcTag q={m.tbc} tone="dark" label="Name TBC" className="mt-2 self-start" />}
                     <p className="mt-3 text-sm leading-snug text-paper/60">{m.knownFor}</p>
@@ -127,7 +127,7 @@ export const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(({ menu, id, o
                             <Link
                               to={`/products/${slug}`}
                               onClick={() => go(c.name)}
-                              className="inline-block border border-paper/15 px-2 py-1 text-xs text-paper/75 hover:border-brass hover:text-brass"
+                              className="inline-block border border-paper/15 px-2 py-1 text-xs text-paper/75 hover:border-signal hover:text-signal"
                             >
                               {c.shortName}
                             </Link>
@@ -148,7 +148,7 @@ export const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(({ menu, id, o
               <Link
                 to="/manufacturers"
                 onClick={() => go('All manufacturers')}
-                className="eyebrow inline-flex items-center gap-2 text-brass hover:underline underline-offset-4"
+                className="eyebrow inline-flex items-center gap-2 text-signal hover:underline underline-offset-4"
               >
                 All manufacturers <ArrowUpRight aria-hidden className="size-3.5" />
               </Link>

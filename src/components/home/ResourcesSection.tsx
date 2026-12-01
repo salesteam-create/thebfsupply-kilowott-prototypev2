@@ -14,7 +14,13 @@ export const ResourcesSection = () => (
         id="resources-title"
         index="A7"
         eyebrow="Technical resources"
-        title="Answers before you ask."
+        title={
+          <>
+            Answers before
+            <br />
+            <span className="text-mute">you ask.</span>
+          </>
+        }
         intro="Guides, spec sheets and checklists for choosing and pricing exterior systems."
         aside={
           <ButtonLink to="/resources" variant="secondary" arrow className="self-start">
@@ -40,9 +46,9 @@ export const ResourcesSection = () => (
           />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20" />
           <div className="on-dark relative flex h-full flex-col justify-between gap-12 p-8 text-paper">
-            <FileDown aria-hidden className="size-7 text-brass" strokeWidth={1.5} />
+            <FileDown aria-hidden className="size-7 text-signal" strokeWidth={1.5} />
             <div>
-              <p className="eyebrow text-brass">Library</p>
+              <p className="eyebrow text-signal">Library</p>
               <p className="mt-2 font-display text-h3 font-bold">Spec sheets and product data</p>
               <p className="mt-2 max-w-[36ch] text-paper/70">
                 Manufacturer data sheets, organised by category, ready for submittals.
@@ -56,17 +62,17 @@ export const ResourcesSection = () => (
           {resourceTeasers.map((r) => (
             <RevealItem as="li" key={r.title} className="bg-paper">
               <Link to="/resources" className="group flex h-full items-start gap-5 p-6 lg:p-7">
-                <BookOpen aria-hidden className="mt-1 size-5 shrink-0 text-brass-700" strokeWidth={1.5} />
+                <BookOpen aria-hidden className="mt-1 size-5 shrink-0 text-signal-700" strokeWidth={1.5} />
                 <div className="flex-1">
                   <p className="eyebrow text-[0.6875rem] text-steel">
-                    {r.type} · <span className="text-brass-700">Planned</span>
+                    {r.type} · <span className="text-signal-700">Planned</span>
                   </p>
-                  <h3 className="mt-2 font-display text-lg leading-snug font-bold group-hover:text-brass-700">
+                  <h3 className="mt-2 font-display text-lg leading-snug font-bold group-hover:text-signal-700">
                     {r.title}
                   </h3>
                   <p className="mt-1.5 text-[0.9375rem] text-steel">{r.summary}</p>
                 </div>
-                <ArrowUpRight aria-hidden className="size-5 shrink-0 text-ink/30 group-hover:text-brass-700" />
+                <ArrowUpRight aria-hidden className="size-5 shrink-0 text-ink/30 group-hover:text-signal-700" />
               </Link>
             </RevealItem>
           ))}

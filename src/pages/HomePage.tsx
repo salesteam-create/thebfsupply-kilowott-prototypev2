@@ -1,6 +1,7 @@
 import { Seo } from '@/components/ui/Seo'
 import { Hero } from '@/components/home/Hero'
 import { DistributorIntro } from '@/components/home/DistributorIntro'
+import { StatsBand } from '@/components/home/StatsBand'
 import { ProductIndex } from '@/components/home/ProductIndex'
 import { ManufacturerSection } from '@/components/home/ManufacturerSection'
 import { WhyBlackforest } from '@/components/home/WhyBlackforest'
@@ -30,6 +31,7 @@ export const HomePage = () => (
     />
     <Hero />
     <DistributorIntro />
+    <StatsBand />
     <ProductIndex />
     <ManufacturerSection />
     <WhyBlackforest />

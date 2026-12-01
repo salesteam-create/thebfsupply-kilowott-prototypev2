@@ -336,13 +336,13 @@ export const QuoteForm = ({ formType, lockedCategory, defaultManufacturer, draft
                   <p className="mb-2 text-sm font-semibold">Product category</p>
                   <div className="flex min-h-12 items-center justify-between gap-3 border border-ink/15 bg-paper/60 px-3.5">
                     <span className="flex items-center gap-2.5 font-medium">
-                      <Lock aria-hidden className="size-3.5 text-brass-700" />
+                      <Lock aria-hidden className="size-3.5 text-signal-700" />
                       {category.name}
                     </span>
                     <button
                       type="button"
                       onClick={() => setCategoryLocked(false)}
-                      className="flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brass-700 hover:underline"
+                      className="flex min-h-10 items-center gap-1.5 text-sm font-semibold text-signal-700 hover:underline"
                     >
                       <Pencil aria-hidden className="size-3.5" /> Change
                     </button>
@@ -454,7 +454,7 @@ export const QuoteForm = ({ formType, lockedCategory, defaultManufacturer, draft
                 <button
                   type="button"
                   onClick={() => setShowComments(true)}
-                  className="self-start text-sm font-semibold text-brass-700 underline-offset-4 hover:underline"
+                  className="self-start text-sm font-semibold text-signal-700 underline-offset-4 hover:underline"
                 >
                   + Add a comment
                 </button>
@@ -567,7 +567,7 @@ export const QuoteForm = ({ formType, lockedCategory, defaultManufacturer, draft
           </button>
         ) : (
           <p className="text-xs text-steel">
-            Takes about 2 minutes. <span className="text-brass-700">*</span> Required
+            Takes about 2 minutes. <span className="text-signal-700">*</span> Required
           </p>
         )}
         {step < stepLabels.length - 1 ? (

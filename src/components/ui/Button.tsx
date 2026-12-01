@@ -20,19 +20,19 @@ interface BaseProps {
 
 const styles = (variant: Variant, tone: Tone, size: Size) =>
   cn(
-    'group/btn relative inline-flex items-center justify-center gap-3 font-sans font-semibold whitespace-nowrap',
+    'group/btn relative inline-flex items-center justify-center gap-3 font-mono text-[0.8125rem] font-medium uppercase tracking-[0.06em] whitespace-nowrap',
     'transition-[background-color,color,border-color,box-shadow] duration-150 ease-out select-none',
     'disabled:pointer-events-none disabled:opacity-50',
-    size === 'md' ? 'h-12 px-5 text-[0.9375rem]' : 'h-14 px-7 text-base',
-    variant === 'primary' && 'bg-brass text-ink hover:bg-[#c7a56b] active:bg-[#a8854c]',
+    size === 'md' ? 'h-12 px-5' : 'h-14 px-7',
+    variant === 'primary' && 'cut-corner [--cut:0.625rem] bg-signal text-ink hover:bg-[#ff7440] active:bg-signal-600',
     variant === 'secondary' &&
       (tone === 'dark'
         ? 'border border-paper/40 text-paper hover:border-paper hover:bg-paper/5'
-        : 'border border-ink/30 text-ink hover:border-ink hover:bg-ink/[0.03]'),
+        : 'border border-ink text-ink hover:bg-ink hover:text-paper'),
     variant === 'ghost' &&
       (tone === 'dark'
-        ? 'h-auto px-0 text-brass underline-offset-[6px] hover:underline'
-        : 'h-auto px-0 text-brass-700 underline-offset-[6px] hover:underline'),
+        ? 'h-auto px-0 text-signal underline-offset-[6px] hover:underline'
+        : 'h-auto px-0 text-signal-700 underline-offset-[6px] hover:underline'),
   )
 
 const Inner = ({ children, arrow, icon }: Pick<BaseProps, 'children' | 'arrow' | 'icon'>) => (

@@ -21,7 +21,7 @@ export const FieldShell = ({ id, label, required, hint, error, children, classNa
       <span>
         {label}
         {required && (
-          <span aria-hidden className="ml-0.5 text-brass-700">
+          <span aria-hidden className="ml-0.5 text-signal-700">
             *
           </span>
         )}

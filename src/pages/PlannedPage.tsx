@@ -41,8 +41,8 @@ const Crumbs = ({ trail }: { trail: { label: string; to?: string }[] }) => (
 )
 
 const PhaseNotice = () => (
-  <div className="flex items-start gap-3 border border-dashed border-brass-700/50 bg-brass-200/25 px-4 py-3 text-sm">
-    <Construction aria-hidden className="mt-0.5 size-4 shrink-0 text-brass-700" />
+  <div className="flex items-start gap-3 border border-dashed border-signal-700/50 bg-paper-200 px-4 py-3 text-sm">
+    <Construction aria-hidden className="mt-0.5 size-4 shrink-0 text-signal-700" />
     <p>
       <strong>Placeholder page.</strong> The full design for this page comes in Phase 4, after the homepage direction
       is approved. Links and the quote form already work.
@@ -107,7 +107,7 @@ export const PlannedPage = ({ kind, title, description }: Props) => {
           <Crumbs trail={trail} />
           <div className="mt-10 grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              {category && <p className="eyebrow tabular text-brass-700">Sheet {category.sheet}</p>}
+              {category && <p className="eyebrow tabular text-signal-700">Sheet {category.sheet}</p>}
               <h1 className="mt-3 text-h1">{heading}</h1>
               <p className="mt-6 max-w-[52ch] text-lead text-steel">{summary}</p>
               {manufacturer?.tbc && <TbcTag q={manufacturer.tbc} label="Manufacturer name TBC" className="mt-4" />}
@@ -132,7 +132,7 @@ export const PlannedPage = ({ kind, title, description }: Props) => {
                           const m = manufacturerBySlug(s)
                           return m ? (
                             <li key={s}>
-                              <Link to={`/manufacturers/${s}`} className="font-medium text-brass-700 hover:underline">
+                              <Link to={`/manufacturers/${s}`} className="font-medium text-signal-700 hover:underline">
                                 {m.name}
                               </Link>
                             </li>
@@ -155,7 +155,7 @@ export const PlannedPage = ({ kind, title, description }: Props) => {
                         <li key={s}>
                           <Link
                             to={`/products/${s}`}
-                            className="inline-flex min-h-10 items-center border border-ink/20 bg-white px-3 text-sm hover:border-brass-700 hover:text-brass-700"
+                            className="inline-flex min-h-10 items-center border border-ink/20 bg-white px-3 text-sm hover:border-signal-700 hover:text-signal-700"
                           >
                             {c.name}
                           </Link>
@@ -172,10 +172,10 @@ export const PlannedPage = ({ kind, title, description }: Props) => {
                     <li key={l.to} className="border-b border-ink/15">
                       <Link to={l.to} className="group flex items-start justify-between gap-4 py-5">
                         <span>
-                          <span className="font-display text-xl font-bold group-hover:text-brass-700">{l.label}</span>
+                          <span className="font-display text-xl font-bold group-hover:text-signal-700">{l.label}</span>
                           <span className="mt-1 block text-sm text-steel">{l.note}</span>
                         </span>
-                        <ArrowUpRight aria-hidden className="mt-1 size-5 shrink-0 text-ink/30 group-hover:text-brass-700" />
+                        <ArrowUpRight aria-hidden className="mt-1 size-5 shrink-0 text-ink/30 group-hover:text-signal-700" />
                       </Link>
                     </li>
                   ))}

@@ -34,7 +34,7 @@ const FooterLinks = ({ title, links }: { title: string; links: { label: string; 
           <Link
             to={l.to}
             onClick={() => track('nav_click', { nav_location: 'footer', nav_label: l.label })}
-            className="inline-flex min-h-9 items-center text-paper/80 transition-colors hover:text-brass"
+            className="inline-flex min-h-9 items-center text-paper/80 transition-colors hover:text-signal"
           >
             {l.label}
           </Link>
@@ -64,9 +64,9 @@ export const Footer = () => {
                 <a
                   href={site.contact.phoneHref}
                   onClick={() => track('phone_click', { link_location: 'footer' })}
-                  className="inline-flex min-h-9 items-center gap-3 hover:text-brass"
+                  className="inline-flex min-h-9 items-center gap-3 hover:text-signal"
                 >
-                  <Phone aria-hidden className="size-4 text-brass" />
+                  <Phone aria-hidden className="size-4 text-signal" />
                   <span className="tabular">{site.contact.phoneDisplay}</span>
                 </a>
               </li>
@@ -74,14 +74,14 @@ export const Footer = () => {
                 <a
                   href={`mailto:${site.contact.email}`}
                   onClick={() => track('email_click', { link_location: 'footer' })}
-                  className="inline-flex min-h-9 items-center gap-3 hover:text-brass"
+                  className="inline-flex min-h-9 items-center gap-3 hover:text-signal"
                 >
-                  <Mail aria-hidden className="size-4 text-brass" />
+                  <Mail aria-hidden className="size-4 text-signal" />
                   {site.contact.email}
                 </a>
               </li>
               <li className="flex gap-3 pt-1">
-                <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-brass" />
+                <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-signal" />
                 <address className="not-italic">
                   {site.address.line1}
                   <br />
@@ -108,7 +108,7 @@ export const Footer = () => {
             { k: 'Project', v: site.name },
             { k: 'Sheet', v: sheetName(pathname) },
             { k: 'Service area', v: site.serviceArea.text, q: site.serviceArea.tbc },
-            { k: 'Revision', v: 'Prototype v0.2' },
+            { k: 'Revision', v: 'Prototype v0.3' },
             { k: 'Issued', v: 'December 2026' },
             { k: 'Copyright', v: `© ${year} ${site.name}` },
           ].map((cell) => (
@@ -119,6 +119,20 @@ export const Footer = () => {
             </div>
           ))}
         </div>
+
+        {/* Oversized wordmark */}
+        <svg aria-hidden viewBox="0 0 1000 118" className="mt-16 block w-full select-none" preserveAspectRatio="xMidYMid meet">
+          <text
+            x="0"
+            y="104"
+            textLength="1000"
+            lengthAdjust="spacingAndGlyphs"
+            fill="rgb(236 236 233 / 0.08)"
+            style={{ fontFamily: 'var(--font-display)', fontStretch: '72%', fontWeight: 750, fontSize: 132, textTransform: 'uppercase' }}
+          >
+            BLACKFOREST SUPPLY
+          </text>
+        </svg>
 
         <div className="mt-6 flex flex-col justify-between gap-3 text-xs text-paper/60 sm:flex-row">
           <p>Manufacturer names are trademarks of their respective owners.</p>

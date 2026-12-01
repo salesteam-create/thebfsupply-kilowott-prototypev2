@@ -2,7 +2,7 @@
 
 Frontend prototype for the Blackforest Supply website redesign: a lead-generation site for a commercial exterior building systems distributor.
 
-Status: Phase 3 (homepage review and refine) complete, see [PHASE3_REVIEW.md](PHASE3_REVIEW.md). Inner pages are working placeholders until Phase 4.
+Status: homepage redesigned in the Industrial Precision direction (see DESIGN_SYSTEM.md). Phase 4 inner pages resume next; they are working placeholders until then.
 
 Live preview: https://salesteam-create.github.io/thebfsupply-kilowott-prototypev2/ (deployed by `.github/workflows/deploy-pages.yml` on every push to the working branch)
 
@@ -46,7 +46,7 @@ Add `?debug=1` to any URL to show the analytics panel (dataLayer events and capt
 
 ## Stack
 
-React 19, Vite, TypeScript (strict), Tailwind CSS 4, Framer Motion, Lucide icons, React Router 7, Zod (form validation), Zustand (quote prefill only). Fonts (Manrope, Inter) are self-hosted.
+React 19, Vite, TypeScript (strict), Tailwind CSS 4, Framer Motion, React Three Fiber (3D hero, lazy loaded), Lucide icons, React Router 7, Zod (form validation), Zustand (quote prefill only). Fonts (Archivo, Inter, JetBrains Mono) are self-hosted in public/fonts.
 
 ## Code layout
 

@@ -32,8 +32,8 @@ export const QuoteConfirmation = ({ firstName, categoryName, categorySlug, paylo
         </div>
       </div>
 
-      <div role="note" className="flex gap-3 border border-dashed border-brass-700/50 bg-brass-200/25 p-4 text-sm text-ink">
-        <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-brass-700" />
+      <div role="note" className="flex gap-3 border border-dashed border-signal-700/50 bg-paper-200 p-4 text-sm text-ink">
+        <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-signal-700" />
         <p>
           <strong>Prototype:</strong> this enquiry has not been sent or stored. Below is the data the live site would
           send to the sales team and CRM, including the lead source.
@@ -41,7 +41,7 @@ export const QuoteConfirmation = ({ firstName, categoryName, categorySlug, paylo
       </div>
 
       <details className="group border border-ink/10 bg-paper/60">
-        <summary className="flex min-h-11 cursor-pointer items-center px-4 text-sm font-semibold marker:text-brass-700">
+        <summary className="flex min-h-11 cursor-pointer items-center px-4 text-sm font-semibold marker:text-signal-700">
           View submission payload
         </summary>
         <pre className="max-h-80 overflow-auto border-t border-ink/10 px-4 py-3 font-mono text-[0.6875rem] leading-relaxed text-ink">
@@ -53,12 +53,12 @@ export const QuoteConfirmation = ({ firstName, categoryName, categorySlug, paylo
         {categorySlug ? (
           <Link
             to={`/products/${categorySlug}`}
-            className="font-semibold text-brass-700 underline-offset-[6px] hover:underline"
+            className="font-semibold text-signal-700 underline-offset-[6px] hover:underline"
           >
             Back to {categoryName}
           </Link>
         ) : (
-          <Link to="/products" className="font-semibold text-brass-700 underline-offset-[6px] hover:underline">
+          <Link to="/products" className="font-semibold text-signal-700 underline-offset-[6px] hover:underline">
             Browse products
           </Link>
         )}

@@ -122,7 +122,7 @@ export const MobileMenu = ({ onClose }: Props) => {
                   {item.label}
                   <ChevronDown
                     aria-hidden
-                    className={cn('size-5 text-brass transition-transform duration-200', isOpen && 'rotate-180')}
+                    className={cn('size-5 text-signal transition-transform duration-200', isOpen && 'rotate-180')}
                   />
                 </button>
                 <AnimatePresence initial={false}>
@@ -147,7 +147,7 @@ export const MobileMenu = ({ onClose }: Props) => {
                                 className="flex min-h-12 items-center gap-3 text-paper/80"
                               >
                                 {'sheet' in entry && (
-                                  <span className="eyebrow tabular w-6 text-brass">{entry.sheet}</span>
+                                  <span className="eyebrow tabular w-6 text-signal">{entry.sheet}</span>
                                 )}
                                 {entry.name}
                                 {tbc && <TbcTag q={tbc} tone="dark" label="TBC" />}
@@ -159,7 +159,7 @@ export const MobileMenu = ({ onClose }: Props) => {
                           <Link
                             to={item.to}
                             onClick={() => nav(`All ${item.label}`)}
-                            className="eyebrow flex min-h-12 items-center text-brass"
+                            className="eyebrow flex min-h-12 items-center text-signal"
                           >
                             All {item.label.toLowerCase()}
                           </Link>
@@ -179,14 +179,14 @@ export const MobileMenu = ({ onClose }: Props) => {
             onClick={() => track('phone_click', { link_location: 'mobile_menu' })}
             className="flex min-h-11 items-center gap-3"
           >
-            <Phone aria-hidden className="size-4 text-brass" /> <span className="tabular">{site.contact.phoneDisplay}</span>
+            <Phone aria-hidden className="size-4 text-signal" /> <span className="tabular">{site.contact.phoneDisplay}</span>
           </a>
           <a
             href={`mailto:${site.contact.email}`}
             onClick={() => track('email_click', { link_location: 'mobile_menu' })}
             className="flex min-h-11 items-center gap-3"
           >
-            <Mail aria-hidden className="size-4 text-brass" /> {site.contact.email}
+            <Mail aria-hidden className="size-4 text-signal" /> {site.contact.email}
           </a>
           <TbcTag q={site.contact.tbc} tone="dark" label="Contact details TBC" />
         </div>

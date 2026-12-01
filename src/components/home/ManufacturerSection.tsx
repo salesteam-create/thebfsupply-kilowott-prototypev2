@@ -23,7 +23,13 @@ export const ManufacturerSection = () => {
           id="mfr-title"
           index="A3"
           eyebrow="Manufacturers"
-          title="Systems from the names in your spec."
+          title={
+            <>
+              Systems from the names
+              <br />
+              <span className="text-mute">in your spec.</span>
+            </>
+          }
           intro="Searching for a brand you have been asked to use? Start with the manufacturer, and we will price their system for your project."
           aside={<TbcTag q="Q8" label="Manufacturer relationships TBC" className="self-start sm:self-end" />}
         />
@@ -43,11 +49,11 @@ export const ManufacturerSection = () => {
               ].join(' ')}
             >
               <span className="eyebrow tabular text-steel">M{i + 1}</span>
-              <h3 className="mt-6 font-display text-[2.25rem] leading-none font-extrabold tracking-[-0.03em] lg:text-[2.5rem]">
+              <h3 className="display mt-6 text-[2.75rem] leading-[0.9] lg:text-[3.25rem]">
                 <Link
                   to={`/manufacturers/${m.slug}`}
                   onClick={() => track('nav_click', { nav_location: 'manufacturer_grid', nav_label: m.name })}
-                  className="transition-colors hover:text-brass-700"
+                  className="transition-colors hover:text-signal-700"
                 >
                   {m.name}
                 </Link>
@@ -64,7 +70,7 @@ export const ManufacturerSection = () => {
                       {j > 0 && <span className="text-steel">, </span>}
                       <Link
                         to={`/products/${slug}`}
-                        className="inline-block py-1.5 font-medium text-ink underline decoration-ink/20 underline-offset-4 transition-colors hover:text-brass-700 hover:decoration-brass-700"
+                        className="inline-block py-1.5 font-medium text-ink underline decoration-ink/20 underline-offset-4 transition-colors hover:text-signal-700 hover:decoration-signal-700"
                       >
                         {c.shortName}
                       </Link>
@@ -76,7 +82,7 @@ export const ManufacturerSection = () => {
               <button
                 type="button"
                 onClick={() => quote({ location: 'manufacturer_grid', manufacturer: m.slug })}
-                className="group mt-auto flex min-h-11 items-center gap-2 self-start pt-8 text-sm font-semibold text-brass-700"
+                className="group mt-auto flex min-h-11 items-center gap-2 self-start pt-8 text-sm font-semibold text-signal-700"
               >
                 Request {m.name} pricing
                 <ArrowRight

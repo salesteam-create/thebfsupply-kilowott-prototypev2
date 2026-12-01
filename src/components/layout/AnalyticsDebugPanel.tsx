@@ -39,7 +39,7 @@ export const AnalyticsDebugPanel = () => {
     >
       <div className="flex items-center justify-between border-b border-ink/10 bg-ink px-3 py-2 text-paper">
         <span className="flex items-center gap-2 font-semibold">
-          <Activity aria-hidden className="size-3.5 text-brass" /> dataLayer ({events.length})
+          <Activity aria-hidden className="size-3.5 text-signal" /> dataLayer ({events.length})
         </span>
         <span className="flex gap-1">
           <button type="button" onClick={() => setOpen(!open)} aria-label={open ? 'Collapse' : 'Expand'} className="p-1">

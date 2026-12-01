@@ -39,7 +39,7 @@ export const QuoteSection = ({
     <div aria-hidden className="seam-texture absolute inset-0" />
     <div className="container-site relative grid gap-12 py-24 lg:grid-cols-12 lg:gap-16 lg:py-32">
       <Reveal className="lg:col-span-5">
-        <p className="eyebrow flex items-center gap-4 text-brass">
+        <p className="eyebrow flex items-center gap-4 text-signal">
           <span className="tabular">A8</span>
           <span className="text-paper/60">Request a quote</span>
         </p>
@@ -52,7 +52,7 @@ export const QuoteSection = ({
         <ol className="mt-5 space-y-4">
           {nextSteps.map((s) => (
             <li key={s.text} className="flex items-start gap-4">
-              <s.icon aria-hidden className="mt-0.5 size-5 shrink-0 text-brass" strokeWidth={1.5} />
+              <s.icon aria-hidden className="mt-0.5 size-5 shrink-0 text-signal" strokeWidth={1.5} />
               <span className="text-paper/85">
                 {s.text} {s.tbc && <TbcTag q={s.tbc} tone="dark" label="TBC" />}
               </span>
@@ -66,17 +66,17 @@ export const QuoteSection = ({
             <a
               href={site.contact.phoneHref}
               onClick={() => track('phone_click', { link_location: 'quote_section' })}
-              className="inline-flex min-h-11 items-center gap-2.5 font-semibold hover:text-brass"
+              className="inline-flex min-h-11 items-center gap-2.5 font-semibold hover:text-signal"
             >
-              <Phone aria-hidden className="size-4 text-brass" />
+              <Phone aria-hidden className="size-4 text-signal" />
               <span className="tabular">{site.contact.phoneDisplay}</span>
             </a>
             <a
               href={`mailto:${site.contact.email}`}
               onClick={() => track('email_click', { link_location: 'quote_section' })}
-              className="inline-flex min-h-11 items-center gap-2.5 font-semibold hover:text-brass"
+              className="inline-flex min-h-11 items-center gap-2.5 font-semibold hover:text-signal"
             >
-              <Mail aria-hidden className="size-4 text-brass" />
+              <Mail aria-hidden className="size-4 text-signal" />
               {site.contact.email}
             </a>
           </div>

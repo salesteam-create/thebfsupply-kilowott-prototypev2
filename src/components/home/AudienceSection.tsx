@@ -16,7 +16,13 @@ export const AudienceSection = () => (
             id="audience-title"
             index="A6"
             eyebrow="Who we serve"
-            title="Built for the people who build."
+            title={
+              <>
+                Built for the
+                <br />
+                <span className="text-mute">people who build.</span>
+              </>
+            }
             intro="Whether you are pricing a bid, ordering for a metal building or writing a spec, the starting point is the same: tell us the job."
           />
         </div>
@@ -30,18 +36,18 @@ export const AudienceSection = () => (
               onClick={() => track('nav_click', { nav_location: 'audience_section', nav_label: a.name })}
               className="group grid grid-cols-[2.5rem_1fr_auto] gap-x-4 py-8 sm:grid-cols-[3.5rem_1fr_auto] lg:py-10"
             >
-              <span className="eyebrow tabular pt-3 text-steel transition-colors group-hover:text-brass-700">
+              <span className="eyebrow tabular pt-3 text-steel transition-colors group-hover:text-signal-700">
                 0{i + 1}
               </span>
               <span>
-                <h3 className="font-display text-[1.75rem] leading-tight font-bold tracking-tight transition-colors group-hover:text-brass-700 sm:text-[2.375rem]">
+                <h3 className="display text-[2.25rem] leading-[0.92] transition-colors group-hover:text-signal-700 sm:text-[3.25rem]">
                   {a.name}
                 </h3>
                 <p className="mt-3 max-w-[52ch] text-steel">{a.summary}</p>
                 <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-ink">
                   {a.needs.map((n) => (
                     <li key={n} className="flex items-center gap-2">
-                      <span aria-hidden className="size-1.5 bg-brass" />
+                      <span aria-hidden className="size-1.5 bg-signal" />
                       {n}
                     </li>
                   ))}
@@ -49,7 +55,7 @@ export const AudienceSection = () => (
               </span>
               <ArrowUpRight
                 aria-hidden
-                className="mt-3 size-6 text-ink/30 transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brass-700"
+                className="mt-3 size-6 text-ink/30 transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal-700"
                 strokeWidth={1.5}
               />
             </Link>

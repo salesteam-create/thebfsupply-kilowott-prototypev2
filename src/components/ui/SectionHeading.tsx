@@ -41,13 +41,19 @@ export const SectionHeading = ({
   const label = (
     <div
       className={cn(
-        'flex items-center gap-4 border-t pt-4',
+        'flex items-center gap-3 border-t pt-4',
         layout !== 'column' && 'lg:col-span-12',
-        dark ? 'border-paper/15 text-brass' : 'border-ink/15 text-brass-700',
+        dark ? 'border-paper/15' : 'border-ink/15',
       )}
     >
-      {index && <span className="eyebrow tabular">{index}</span>}
+      <span aria-hidden className="size-2 shrink-0 bg-signal" />
+      {index && (
+        <span className={cn('eyebrow tabular', dark ? 'text-paper' : 'text-ink')}>/ {index}</span>
+      )}
       <span className={cn('eyebrow', dark ? 'text-paper/70' : 'text-steel')}>{eyebrow}</span>
+      <span aria-hidden className={cn('mono ml-auto text-sm leading-none', dark ? 'text-paper/40' : 'text-ink/30')}>
+        +
+      </span>
     </div>
   )
   const introEl = intro && (

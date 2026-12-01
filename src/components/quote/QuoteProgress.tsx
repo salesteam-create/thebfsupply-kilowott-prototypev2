@@ -19,7 +19,7 @@ export const QuoteProgress = ({ step }: { step: number }) => {
               <div className="relative h-[3px] overflow-hidden bg-ink/10">
                 <div
                   className={cn(
-                    'absolute inset-y-0 left-0 bg-brass transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
+                    'absolute inset-y-0 left-0 bg-signal transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
                     done || current ? 'w-full' : 'w-0',
                     current && 'bg-ink',
                   )}
@@ -28,7 +28,7 @@ export const QuoteProgress = ({ step }: { step: number }) => {
               <span
                 className={cn(
                   'flex items-center gap-1.5 text-xs font-semibold tracking-wide',
-                  current ? 'text-ink' : done ? 'text-brass-700' : 'text-steel',
+                  current ? 'text-ink' : done ? 'text-signal-700' : 'text-steel',
                 )}
               >
                 {done ? (

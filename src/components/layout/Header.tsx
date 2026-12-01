@@ -89,8 +89,9 @@ export const Header = () => {
     }
   }
 
+  // Transparent over the light home hero until scrolled; dark only while a mega-menu is open
   const overlay = pathname === '/' && !scrolled && !openMenu
-  const dark = overlay || openMenu !== null
+  const dark = openMenu !== null
 
   return (
     <>
@@ -100,9 +101,9 @@ export const Header = () => {
         onMouseEnter={cancelClose}
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-300',
-          overlay && 'bg-gradient-to-b from-ink/70 to-transparent text-paper',
+          overlay && 'bg-transparent text-ink',
           !overlay && openMenu && 'bg-ink-800 text-paper',
-          !overlay && !openMenu && 'bg-paper/95 text-ink shadow-[0_1px_0_0_rgb(20_20_18/0.08)] backdrop-blur-md',
+          !overlay && !openMenu && 'bg-paper/90 text-ink shadow-[0_1px_0_0_rgb(20_20_18/0.1)] backdrop-blur-md',
           dark && 'on-dark',
         )}
       >
@@ -124,9 +125,9 @@ export const Header = () => {
                       onClick={() => (openMenu === item.mega ? setOpenMenu(null) : openWithTracking(item.mega!))}
                       onKeyDown={onTriggerKeyDown(item.mega)}
                       className={cn(
-                        'flex h-10 items-center gap-1 px-3 text-[0.9375rem] font-medium whitespace-nowrap transition-colors',
-                        dark ? 'hover:text-brass' : 'hover:text-brass-700',
-                        (openMenu === item.mega || pathname.startsWith(item.to)) && (dark ? 'text-brass' : 'text-brass-700'),
+                        'eyebrow flex h-10 items-center gap-1 px-3 text-[0.75rem] whitespace-nowrap transition-colors',
+                        dark ? 'hover:text-signal' : 'hover:text-signal-700',
+                        (openMenu === item.mega || pathname.startsWith(item.to)) && (dark ? 'text-signal' : 'text-signal-700'),
                       )}
                     >
                       {item.label}
@@ -143,9 +144,9 @@ export const Header = () => {
                       onClick={() => track('nav_click', { nav_location: 'header', nav_label: item.label })}
                       className={({ isActive }) =>
                         cn(
-                          'flex h-10 items-center px-3 text-[0.9375rem] font-medium whitespace-nowrap transition-colors',
-                          dark ? 'hover:text-brass' : 'hover:text-brass-700',
-                          isActive && (dark ? 'text-brass' : 'text-brass-700'),
+                          'eyebrow flex h-10 items-center px-3 text-[0.75rem] whitespace-nowrap transition-colors',
+                          dark ? 'hover:text-signal' : 'hover:text-signal-700',
+                          isActive && (dark ? 'text-signal' : 'text-signal-700'),
                         )
                       }
                     >
